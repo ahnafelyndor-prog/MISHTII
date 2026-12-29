@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mishti, ভালো হয়ে উঠুন</title>
+<meta name="claude:search" content="A Bangla get-well greeting page. You press and hold to open it, flip wish cards and release glowing lanterns into a night sky with drifting petals.">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#0d1030;--sky2:#2b1d4a;--glow:#ffc98b;--rose:#f29bb2;--ink:#fbf1e6;--soft:#c9bfdc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,var(--sky),var(--sky2) 55%,#4a2a4f) var(--sky);color:var(--ink);font:300 1.1rem/1.9 'Hind Siliguri',sans-serif;text-align:center;overflow-x:hidden;min-height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+h1,h2{font-family:Galada,'Hind Siliguri',serif;font-weight:400;color:var(--glow);line-height:1.5}
+h1{font-size:clamp(2.4rem,11vw,4.5rem);text-shadow:0 0 30px #ffc98b66}
+h2{font-size:2rem;margin-bottom:1rem}
+#gate{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;padding:1.5rem;background:radial-gradient(circle at 50% 60%,#35214f,var(--sky) 70%);transition:clip-path 1.3s ease,visibility 1.3s;clip-path:circle(150% at 50% 60%)}
+#gate.open{clip-path:circle(0 at 50% 60%);visibility:hidden}
+#hold{width:150px;height:150px;border-radius:50%;border:0;cursor:pointer;background:conic-gradient(var(--glow) var(--p,0%),#ffffff1c 0);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#hold span{width:134px;height:134px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-size:3.2rem;color:var(--rose)}
+main{position:relative;max-width:640px;margin:auto;padding:0 1.4rem}
+section{min-height:70vh;display:flex;flex-direction:column;justify-content:center;padding:3rem 0;opacity:0;transform:translateY(40px);transition:1.1s ease}
+section.in{opacity:1;transform:none}
+ul{list-style:none;display:grid;gap:.9rem}
+li,.card div{background:#ffffff10;border:1px solid #ffffff22;border-radius:18px;padding:.9rem 1.1rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+.card{all:unset;cursor:pointer;perspective:700px;display:grid;min-height:165px}
+.card:focus-visible{outline:2px solid var(--glow)}
+.card div{grid-area:1/1;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .8s}
+.card div+div{transform:rotateY(180deg);background:#ffc98b22;font-size:1rem;line-height:1.7}
+.card.on div{transform:rotateY(180deg)}
+.card.on div+div{transform:rotateY(360deg)}
+.big{font-size:2rem;color:var(--rose)}
+#lamp{margin:1.5rem auto 0;font:500 1.05rem 'Hind Siliguri',sans-serif;background:var(--glow);color:#2b1530;border:0;border-radius:99px;padding:.8rem 1.8rem;cursor:pointer}
+#lamp{min-height:56px;line-height:1.6}
+#lamp:disabled{opacity:.45}
+#note{min-height:9rem;margin-top:2rem;font:400 clamp(1.7rem,7vw,2.4rem)/1.65 Galada,'Hind Siliguri',serif;color:var(--ink);text-shadow:0 0 24px #ffc98b99}
+#note.show{animation:rise 1.4s ease both}
+#end p{opacity:0;animation:rise 1.8s ease forwards;margin-top:1.4rem}
+#end .last{font:400 clamp(2.2rem,10vw,3.4rem)/1.6 Galada,serif;color:var(--glow);text-shadow:0 0 35px #ffc98b}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="gate">
+  <h2>Mishti, আপনার জন্য<br>একটা ছোট্ট জিনিস আছে</h2>
+  <button id="hold" aria-label="চেপে ধরে রাখুন"><span>✿</span></button>
+  <p id="hint">ফুলটা চেপে ধরে রাখুন</p>
+</div>
+<main>
+  <section>
+    <h1>দ্রুত সুস্থ হয়ে উঠুন, Mishti</h1>
+    <p>শুনলাম শরীরটা ভালো যাচ্ছে না। কাছে বসে খোঁজ নিতে পারলে ভালো লাগত। আপাতত এই ছোট্ট পাতাটাই পাঠালাম, যেন একটু হলেও মনটা হালকা হয়।</p>
+    <p style="color:var(--soft);margin-top:2rem">ধীরে ধীরে নিচে নামুন ↓</p>
+  </section>
+  <section>
+    <h2>একটা অনুরোধ রাখবেন?</h2>
+    <ul>
+      <li>কয়েকটা দিন ভালো করে বিশ্রাম নিন। কাজগুলো অপেক্ষা করতে পারবে।</li>
+      <li>অল্প অল্প করে পানি খেতে থাকুন।</li>
+      <li>রাতে ফোনটা একটু আগে রেখে ঘুমিয়ে পড়ুন।</li>
+      <li>ডাক্তার যেভাবে বলেছেন, ওষুধগুলো সেভাবেই সময়মতো খাবেন।</li>
+      <li>খারাপ লাগা বাড়লে চেপে রাখবেন না, বাড়ির কাউকে জানান আর ডাক্তার দেখান।</li>
+    </ul>
+  </section>
+  <section>
+    <h2>চারটা খাম, একটা একটা করে খুলুন</h2>
+    <div class="cards"></div>
+  </section>
+  <section>
+    <h2>শেষ একটা কাজ</h2>
+    <p>ছয়টা ফানুস, প্রতিটায় আপনার জন্য আলাদা একটা কথা।</p>
+    <button id="lamp">প্রথম ফানুসটা ওড়ান</button>
+    <p id="note" aria-live="polite"></p>
+    <div id="end" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s), gate=$('#gate'), hold=$('#hold');
+let t0=0,raf,done=false;
+document.body.style.overflow='hidden';
+function tick(now){
+  t0=t0||now;
+  const p=Math.min((now-t0)/2200,1);
+  hold.style.setProperty('--p',p*100+'%');
+  if(p<1){raf=requestAnimationFrame(tick);return}
+  done=true;gate.classList.add('open');document.body.style.overflow='';
+  document.querySelector('section').classList.add('in');
+}
+function start(){if(done)return;cancelAnimationFrame(raf);t0=0;raf=requestAnimationFrame(tick);$('#hint').textContent='আরেকটু ধরে রাখুন…'}
+function stop(){if(done)return;cancelAnimationFrame(raf);hold.style.setProperty('--p','0%');$('#hint').textContent='ফুলটা চেপে ধরে রাখুন'}
+hold.onpointerdown=start;
+['pointerup','pointercancel','pointerleave','blur'].forEach(e=>hold.addEventListener(e,stop));
+hold.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();start()}};
+hold.onkeyup=stop;
+hold.oncontextmenu=e=>e.preventDefault();
+
+[['☀','প্রতিটা সকাল যেন আগের দিনের চেয়ে একটু বেশি ঝরঝরে লাগে।'],
+ ['☾','রাতে যেন শান্তির ঘুম হয়, কোনো চিন্তা ছাড়া।'],
+ ['❀','আপনার হাসিটা তাড়াতাড়ি আগের মতো ফিরে আসুক।'],
+ ['★','আপনি একা নন। দরকার হলে শুধু একবার বলবেন।']].forEach(([a,b])=>{
+  const c=document.createElement('button');
+  c.className='card';
+  c.innerHTML=`<div class="big">${a}</div><div>${b}</div>`;
+  c.onclick=()=>c.classList.toggle('on');
+  $('.cards').append(c);
+});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&done)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+
+const cv=$('#c'),x=cv.getContext('2d');let W,H;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+size();addEventListener('resize',size);
+const R=Math.random;
+const stars=Array.from({length:90},()=>[R(),R()*.8,R()*1.4+.3,R()*6]);
+const petals=Array.from({length:22},()=>({x:R(),y:R(),s:R()*5+4,v:R()*.0006+.0003,a:R()*6}));
+const lamps=[];
+const steps=[
+ ['আপনার শরীরটা তাড়াতাড়ি সেরে উঠুক।','আজ একটু বেশি বিশ্রাম নেবেন?'],
+ ['যে ক্লান্তিটা লেগে আছে, সেটা আস্তে আস্তে দূর হয়ে যাক।','পাশে এক গ্লাস পানি রাখবেন?'],
+ ['শরীরের সাথে মনটাও ভালো থাকুক।','ওষুধের সময়টা ভুলবেন না, কেমন?'],
+ ['আপনার যত্ন নেওয়াটা আজ সবচেয়ে জরুরি কাজ।','আজ রাতে জলদি ঘুমাবেন?'],
+ ['ঘুম থেকে উঠে যেন আগের চেয়ে অনেকটা ভালো লাগে।','শেষ অনুরোধ: একটু হাসবেন?'],
+ ['এই যে, এই হাসিটাই তো দেখতে চেয়েছিলাম।','']
+];
+let n=0;
+const fly=d=>lamps.push({x:W*(.08+R()*.84),y:H+30+d,v:.6+R()*.7,a:R()*6});
+$('#lamp').onclick=()=>{
+  const b=$('#lamp'),note=$('#note'),[msg,next]=steps[n++];
+  fly(0);
+  note.textContent=msg;
+  note.classList.remove('show');void note.offsetWidth;note.classList.add('show');
+  b.disabled=true;
+  if(next){setTimeout(()=>{b.textContent=next;b.disabled=false},1500);return}
+  b.hidden=true;
+  setTimeout(()=>{
+    for(let i=0;i<40;i++)fly(R()*H);
+    ['ফানুসগুলো একসময় চোখের আড়ালে চলে যাবে।','কিন্তু আপনার জন্য শুভকামনাটা থেকে যাবে।','তাই আজ আর কোনো চিন্তা নয়। চোখ বন্ধ করুন, বিশ্রাম নিন।','ভালো হয়ে ফিরুন, Mishti ✿'].forEach((t,i,a)=>{
+      const p=document.createElement('p');
+      p.textContent=t;p.style.animationDelay=i*2.2+'s';
+      if(i===a.length-1)p.className='last';
+      $('#end').append(p);
+    });
+  },2500);
+};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(t){
+  x.clearRect(0,0,W,H);
+  x.fillStyle='#fff';
+  for(const [a,b,r,f] of stars){x.globalAlpha=.4+.4*Math.sin(t/900+f);x.beginPath();x.arc(a*W,b*H,r,0,7);x.fill()}
+  x.globalAlpha=.55;x.fillStyle='#f29bb2';
+  for(const p of petals){
+    if(!calm){p.y+=p.v;p.a+=.01;if(p.y>1.05){p.y=-.05;p.x=R()}}
+    x.beginPath();x.ellipse(p.x*W+Math.sin(p.a)*30,p.y*H,p.s,p.s*.55,p.a,0,7);x.fill();
+  }
+  x.globalAlpha=.95;x.shadowColor='#ffb45e';x.shadowBlur=30;x.fillStyle='#ffc070';
+  for(const l of lamps){
+    l.y-=l.v;l.a+=.015;
+    const px=l.x+Math.sin(l.a)*18;
+    x.beginPath();x.moveTo(px-11,l.y-16);x.quadraticCurveTo(px,l.y-25,px+11,l.y-16);x.lineTo(px+8,l.y+12);x.lineTo(px-8,l.y+12);x.fill();
+  }
+  x.shadowBlur=0;x.globalAlpha=1;
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
